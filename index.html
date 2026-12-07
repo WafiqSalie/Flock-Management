@@ -1114,25 +1114,19 @@
         let lastCheckedDateStr = null;
         let deferredInstallPrompt = null;
 
-        // Register dynamic Web App Manifest for mobile Home Screen installation
+        // Register lightweight Web App Manifest for mobile Home Screen installation
         function setupMobilePWA() {
             try {
-                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#3D5A45"/><path d="M96 154c33 0 54-24 54-57 0-33-23-75-54-75S42 64 42 97c0 33 21 57 54 57z" fill="#FBF8F3"/><path d="M72 104c4 10 12 17 24 17" stroke="#D97724" stroke-width="8" stroke-linecap="round" fill="none"/></svg>`;
-                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
                 const manifest = {
-                    name: 'Sunrise Coop — Flock & Egg Ledger',
+                    name: 'Sunrise Coop - Flock & Egg Ledger',
                     short_name: 'Sunrise Coop',
                     description: 'Daily poultry checklist, egg harvest log, and flock tracker.',
-                    start_url: window.location.href,
+                    start_url: '.',
                     display: 'standalone',
                     background_color: '#FBF8F3',
-                    theme_color: '#3D5A45',
-                    icons: [
-                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
-                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
-                    ]
+                    theme_color: '#3D5A45'
                 };
-                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
                 const manifestLink = document.createElement('link');
                 manifestLink.rel = 'manifest';
                 manifestLink.href = URL.createObjectURL(blob);
